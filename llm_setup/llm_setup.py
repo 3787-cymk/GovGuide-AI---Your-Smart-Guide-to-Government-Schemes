@@ -73,7 +73,9 @@ Answer:
 """
         self._web_retriever = web_retriever
 
-        self.llm, error = _initialize_llm("gemini-1.5-flash")
+        from llm_setup.builder import get_llm
+        self.llm = get_llm()
+        error = None # get_llm handles its own setup
         if error:
             self.error = error
             return

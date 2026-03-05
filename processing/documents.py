@@ -36,14 +36,20 @@ def split_documents(documents: Iterable[Document]) -> list[Document]:
     """
     Splits documents into smaller chunks for better retrieval accuracy.
     """
-
     text_splitter = RecursiveCharacterTextSplitter(
-    chunk_size=350,
-    chunk_overlap=60,
-    separators=["\n\n", "\n", ".", " ", ""]
-)
-
+        chunk_size=350,
+        chunk_overlap=60,
+        separators=["\n\n", "\n", ".", " ", ""]
+    )
     return text_splitter.split_documents(documents)
+
+def get_parent_child_splitters():
+    """
+    Returns splitters for ParentDocumentRetriever
+    """
+    parent_splitter = RecursiveCharacterTextSplitter(chunk_size=2000)
+    child_splitter = RecursiveCharacterTextSplitter(chunk_size=400)
+    return parent_splitter, child_splitter
 
 def load_json_to_langchain_document_schema(file_path: str) -> List[Document]:
 

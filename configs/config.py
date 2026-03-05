@@ -38,4 +38,22 @@ START_WEB_SCRAPING_MYSCHEMES = False
 
 
 def set_envs():
-    os.environ["GOOGLE_API_KEY"] = "AIzaSyDSODxkO8p3OabyKcqG_A0Rf-_rzD8dfa8"
+    # Only set if not already in env
+    if "GOOGLE_API_KEY" not in os.environ:
+        os.environ["GOOGLE_API_KEY"] = "AIzaSyDSODxkO8p3OabyKcqG_A0Rf-_rzD8dfa8" # from original (Caution: Leaked)
+    os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY", "")
+    os.environ["HUGGINGFACEHUB_API_TOKEN"] = os.getenv("HUGGINGFACEHUB_API_TOKEN", "")
+    os.environ["LANGCHAIN_TRACING_V2"] = "true" if os.getenv("LANGCHAIN_API_KEY") else "false"
+    os.environ["LANGCHAIN_API_KEY"] = os.getenv("LANGCHAIN_API_KEY", "")
+    os.environ["LANGCHAIN_PROJECT"] = "GovtScheme-AI"
+
+# --- Advanced Toggles ---
+ACTIVE_LLM_PROVIDER = "groq" # options: "gemini", "groq", "ollama", "huggingface"
+OLLAMA_BASE_URL = "http://localhost:11434"
+OLLAMA_MODEL = "llama3"
+
+VECTOR_STORE_TYPE = "faiss" # options: "chroma", "faiss"
+USE_HYDE = True
+USE_MULTI_QUERY = True
+USE_PARENT_CHILD = False
+USE_ENSEMBLE_BM25 = True
